@@ -55,6 +55,7 @@ func (cfg *apiConfig) handlerUploadThumbnail(w http.ResponseWriter, r *http.Requ
 	imgBytes, err := io.ReadAll(file)
 	if err != nil {
 		respondWithError(w, http.StatusInternalServerError, "Failed to read file bytes", err)
+		return
 	}
 
 	videoMetadata, err := cfg.db.GetVideo(videoID)
